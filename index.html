@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sur Baksho harmonium</title>
+<meta name="claude:search" content="A playable Indian hand harmonium with 42 keys. Pump the bellows, pull out the bass, male, female, tremolo and drone stops, move the scale changer, couple octaves and open the lid to watch the reeds. Includes a tanpura, tabla taals, riyaz lessons, typed sargam in English or Bangla, a sing-along pitch pointer and recording. Teak, brass and ivory on a teal woven rug.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23a81a2b'/%3E%3Cpath d='M5 7h22v18H5z' fill='%23f8f0de'/%3E%3Cpath d='M12.3 7v18M19.6 7v18' stroke='%232a120d' stroke-width='1.4'/%3E%3Cpath d='M9.8 7h5v10h-5zM17.2 7h5v10h-5z' fill='%232a120d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#stage"><b lang="bn">সুর বাক্স</b><span>Sur Baksho</span></a>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#riyaz">Riyaz</a><a href="#sangat">Tanpura and taal</a><a href="#inside">Inside the box</a><a href="#takes">Recordings</a><a href="#typing">Computer keys</a>
+  </nav>
+  <div class="tools">
+    <button id="rec" class="rec" aria-pressed="false"><i></i><span>Record</span></button>
+    <button id="mic" aria-pressed="false">Sing</button>
+    <button id="full">Full screen</button>
+    <button id="more">Settings</button>
+    <claude-share></claude-share>
+  </div>
+</header>
+
+<main>
+<section id="stage" aria-label="Harmonium">
+  <div id="box">
+    <div id="bellows">
+      <div class="folds" id="folds"></div>
+      <div class="flap" id="flap"><span id="handle" role="slider" tabindex="0" aria-label="Bellows. Up arrow opens, down arrow pushes air in" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><em>Pump</em></span></div>
+      <label class="auto"><input type="checkbox" id="auto" checked><span>Pump for me</span></label>
+      <p id="airtip">Drag the handle down, or hold Space</p>
+    </div>
+
+    <div class="body">
+      <i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i>
+      <div id="chamber">
+        <div class="well"><canvas id="reeds" aria-hidden="true"></canvas></div>
+        <div id="lid"><svg id="jali" aria-hidden="true"></svg><div class="plate"><b lang="bn">সুর বাক্স</b><span>42 keys, three reeds</span></div></div>
+      </div>
+
+      <div id="rail">
+        <div class="scale">
+          <label for="shift">Scale changer</label>
+          <div class="slot"><input type="range" id="shift" min="-6" max="6" step="1" value="0"><i id="notches"></i></div>
+          <output id="shiftOut" for="shift">Sa sounds C</output>
+        </div>
+        <div class="seg brass" id="coupler" role="radiogroup" aria-labelledby="couplerLab"><span class="lab" id="couplerLab">Coupler</span>
+          <label><input type="radio" name="coupler" value="0" checked><span>Off</span></label>
+          <label><input type="radio" name="coupler" value="-12"><span>Low</span></label>
+          <label><input type="radio" name="coupler" value="12"><span>High</span></label>
+        </div>
+        <button id="lidBtn" class="latch" aria-pressed="false">Open lid</button>
+      </div>
+
+      <div id="felt"><div id="voice" hidden><b></b></div></div>
+      <div id="keys" role="group" aria-label="Harmonium keys. Play with the computer keyboard, a mouse or touch"></div>
+
+      <div id="front">
+        <div class="gauge" id="gauge" role="img" aria-label="Air pressure">
+          <svg viewBox="0 0 100 100"><g id="dial"></g><path id="store" fill="none"></path><g id="needle"><path d="M50 57 L48.4 50 L50 17 L51.6 50Z"></path></g><circle cx="50" cy="50" r="5.5" class="hub"></circle></svg>
+          <span id="airText">Air full</span>
+        </div>
+        <div class="stops" id="stops"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="deck">
+    <div class="ctl first"><span class="lab" id="saLab">Your Sa</span>
+      <div class="step"><button id="saDown" aria-label="Sa one key lower">−</button><output id="saOut" aria-labelledby="saLab">C</output><button id="saUp" aria-label="Sa one key higher">+</button></div></div>
+    <div class="ctl seg" id="labels" role="radiogroup" aria-labelledby="namesLab"><span class="lab" id="namesLab">Names on keys</span>
+      <label><input type="radio" name="labels" value="en" checked><span>Sa Re</span></label>
+      <label><input type="radio" name="labels" value="bn"><span lang="bn">সা রে</span></label>
+      <label><input type="radio" name="labels" value="hi"><span lang="hi">सा रे</span></label>
+      <label><input type="radio" name="labels" value="west"><span>C D</span></label>
+    </div>
+    <div class="ctl wide"><span class="lab">Keys in view</span>
+      <div class="step"><button id="viewDown" aria-label="Show lower keys">◀</button><select id="range" aria-label="Number of octaves"><option value="fit">Fit</option><option value="15">2 octaves</option><option value="22">3 octaves</option><option value="25">3½ octaves</option></select><button id="viewUp" aria-label="Show higher keys">▶</button></div></div>
+    <div class="ctl"><label class="lab" for="sustain">Sustain <output id="sustainOut">Off</output></label><input type="range" id="sustain" min="0" max="4" step="0.1" value="0"></div>
+    <div class="ctl wide"><label class="lab" for="wet">Room <output id="wetOut">18%</output></label>
+      <div class="pair"><select id="room" aria-label="Kind of room"><option value="0">None</option><option value="1">Small room</option><option value="2">Mehfil</option><option value="3">Mandir</option></select><input type="range" id="wet" min="0" max="0.6" step="0.01" value="0.18"></div></div>
+    <div class="ctl along"><span class="lab">Play along</span><div class="duo"><button id="tanQuick" aria-pressed="false">Tanpura</button><button id="taalQuick" aria-pressed="false">Tabla</button></div></div>
+    <div class="ctl first"><label class="lab" for="vol">Volume <output id="volOut">80%</output></label><input type="range" id="vol" min="0" max="1" step="0.01" value="0.8"></div>
+  </div>
+  <div class="rug" aria-hidden="true"></div>
+</section>
+
+<section id="riyaz" class="band paper" aria-labelledby="riyazH">
+  <div class="in">
+    <div class="intro"><h2 id="riyazH">Riyaz</h2><p>Choose a raga and an exercise. The harmonium can play it for you, or wait while you find each key.</p></div>
+    <div class="study">
+      <div class="pick">
+        <label for="raga">Raga or thaat</label>
+        <select id="raga"></select>
+        <div id="ragaInfo"></div>
+        <div id="lessons" class="list" role="group" aria-label="Exercises"></div>
+      </div>
+      <div class="sheet">
+        <h3 id="lessonName"></h3>
+        <div id="ownBox" hidden><label for="own">Your sargam</label><textarea id="own" rows="4" spellcheck="false"></textarea>
+          <p>One word is one beat: <b>S r R g G m M P d D n N</b>, or <b lang="bn">সা রে গা মা</b>. Join letters for quick notes (<b>SR</b>), use <b>.N</b> for the lower octave, <b>S'</b> for the upper, <b>-</b> to hold and <b>,</b> to rest.</p></div>
+        <div id="notation" aria-live="off"></div>
+        <div class="transport">
+          <button id="playLesson" class="main">Play it for me</button>
+          <button id="tryLesson" class="main line">I'll play it</button>
+          <label class="tick"><input type="checkbox" id="loop"><span>Repeat</span></label>
+          <label class="tempo" for="bpm"><span>Speed <output id="bpmOut">80</output> beats a minute</span><input type="range" id="bpm" min="30" max="240" step="1" value="80"></label>
+        </div>
+        <p id="lessonNote" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sangat" class="band crimson" aria-labelledby="sangatH">
+  <div class="in">
+    <div class="intro"><h2 id="sangatH">Tanpura and taal</h2><p>Both follow your Sa and the scale changer, so they are always in tune with the harmonium.</p></div>
+    <div class="pairup">
+      <div class="panel">
+        <div class="row"><h3>Tanpura</h3><button id="tanOn" class="main" aria-pressed="false">Start tanpura</button></div>
+        <div class="upright">
+        <svg id="tanpura" viewBox="0 0 190 640" role="img" aria-label="Tanpura with four strings"></svg>
+        <div class="fields">
+          <div class="seg plain" id="tanFirst" role="radiogroup" aria-labelledby="firstLab"><span class="lab" id="firstLab">First string</span>
+            <label><input type="radio" name="tanFirst" value="7" checked><span>Pa</span></label><label><input type="radio" name="tanFirst" value="5"><span>Ma</span></label><label><input type="radio" name="tanFirst" value="11"><span>Ni</span></label></div>
+          <label for="tanRate"><span>Speed <output id="tanRateOut"></output></span><input type="range" id="tanRate" min="30" max="110" step="1"></label>
+          <label for="tanVol"><span>Volume <output id="tanVolOut"></output></span><input type="range" id="tanVol" min="0" max="1" step="0.01"></label>
+        </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="row"><h3>Tabla</h3><button id="taalOn" class="main" aria-pressed="false">Start tabla</button></div>
+        <svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="Beat cycle"></svg>
+        <div class="fields">
+          <label for="taal"><span>Taal</span><select id="taal"></select></label>
+          <div class="seg plain" id="taalKind" role="radiogroup" aria-labelledby="kindLab"><span class="lab" id="kindLab">Sound</span>
+            <label><input type="radio" name="taalKind" value="bol" checked><span>Tabla</span></label><label><input type="radio" name="taalKind" value="click"><span>Clicks</span></label></div>
+          <label for="bpm2"><span>Speed <output id="bpm2Out"></output></span><input type="range" id="bpm2" min="30" max="240" step="1"></label>
+          <label for="taalVol"><span>Volume <output id="taalVolOut"></output></span><input type="range" id="taalVol" min="0" max="1" step="0.01"></label>
+          <button id="tap" class="line">Tap the speed</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inside" class="band wood" aria-labelledby="insideH">
+  <div class="in">
+    <div class="intro"><h2 id="insideH">Inside the box</h2><p>A side view that moves with the instrument above. Press the key or work the flap here too.</p></div>
+    <div class="scroll"><svg id="mech" viewBox="0 44 1190 424" role="img" aria-label="Cross-section of the harmonium: bellows, valves, reservoir on springs, stops, reeds, pallet and key"></svg></div>
+    <p class="steps" id="mechNote">Pushing the flap drives air through a valve into the reservoir. Springs under the reservoir keep the pressure even between strokes. Each stop opens one chamber of reeds, and the key lifts a pallet so air can escape past its reeds and make them swing.</p>
+  </div>
+</section>
+
+<section id="takes" class="band teal" aria-labelledby="takesH">
+  <div class="in">
+    <div class="intro"><h2 id="takesH">Recordings</h2><p>A take remembers every key, stop and pump stroke. It plays back on the keys, and saves as a WAV file.</p></div>
+    <div class="row"><button id="rec2" class="main">Record</button><span id="recTime" role="status"></span></div>
+    <ul id="takeList"></ul>
+  </div>
+</section>
+
+<section id="typing" class="band ivory" aria-labelledby="typingH">
+  <div class="in">
+    <div class="intro"><h2 id="typingH">Computer keys</h2><p>Two rows of letters play two and a half octaves. Keys are read by position, so a Bangla keyboard layout works the same way.</p></div>
+    <div class="scroll"><div id="board"></div></div>
+    <dl id="cuts"></dl>
+  </div>
+</section>
+</main>
+
+<footer><p>Every sound is made in your browser from a model of brass reeds, strings and drum skins. Nothing you play leaves this device.</p><claude-share></claude-share></footer>
+
+<dialog id="settings" aria-labelledby="settingsH">
+  <form method="dialog"><h2 id="settingsH">Settings</h2><button aria-label="Close settings" value="x">Close</button></form>
+  <label for="a4"><span>Pitch of A <output id="a4Out"></output></span><input type="range" id="a4" min="425" max="450" step="1"></label>
+  <div class="seg plain" id="just" role="radiogroup" aria-labelledby="justLab"><span class="lab" id="justLab">Tuning</span>
+    <label><input type="radio" name="just" value="0" checked><span>Equal, like a piano</span></label><label><input type="radio" name="just" value="1"><span>Pure, from your Sa</span></label></div>
+  <label for="noise"><span>Sound of keys, valves and air <output id="noiseOut"></output></span><input type="range" id="noise" min="0" max="1" step="0.01"></label>
+  <label class="tick"><input type="checkbox" id="typed" checked><span>Show computer letters on the keys</span></label>
+  <div class="row"><button id="midi" class="line">Connect a MIDI keyboard</button><button id="reset" class="line">Put everything back</button></div>
+  <p id="setNote" role="status"></p>
+</dialog>
+
+<div id="nowbar" role="region" aria-label="Lesson now playing" hidden>
+  <button id="nowGo" class="main">Stop</button>
+  <div class="now-t"><a id="nowName" href="#riyaz"></a><p id="nowNote" role="status"></p></div>
+  <div id="nowLine" class="scroll"></div>
+  <button id="nowEnd">Close</button>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/core.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/music.js"></script>
+<script src="js/instrument.js"></script>
+<script src="js/mechanism.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
